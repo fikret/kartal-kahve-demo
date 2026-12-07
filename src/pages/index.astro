@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+const ozellikler = [
+  { ikon: '🔥', baslik: 'Taze Kavrum', metin: 'Çekirdeklerimizi her hafta dükkânda küçük partiler halinde kavuruyoruz.' },
+  { ikon: '🍰', baslik: 'Ev Yapımı Tatlılar', metin: 'San Sebastian, havuçlu kek ve günün kurabiyesi her sabah fırından.' },
+  { ikon: '🌊', baslik: 'Sahile 2 Dakika', metin: 'Kahveni al, Kartal sahilinde yürüyüşe çık.' },
+];
+---
+<Layout title="Ana Sayfa">
+  <section class="max-w-5xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="uppercase tracking-widest text-tarcin text-sm mb-3">Mahallenin kahvecisi</p>
+      <h1 class="font-serif text-5xl leading-tight mb-6">Kartal'da güne iyi bir kahveyle başla.</h1>
+      <p class="text-lg mb-8">Taze kavrulmuş kahve, ev yapımı tatlılar ve sakin bir köşe. Kartal sahilinin hemen yanında.</p>
+      <div class="flex gap-4">
+        <a href="/menu" class="bg-tarcin text-white px-6 py-3 rounded-full hover:opacity-90">Menüyü Gör</a>
+        <a href="/iletisim" class="border border-kahve px-6 py-3 rounded-full hover:bg-kahve hover:text-krema">Bize Ulaş</a>
+      </div>
+    </div>
+    <div class="aspect-square rounded-3xl bg-kahve text-krema flex items-center justify-center text-9xl shadow-xl">☕</div>
+  </section>
+  <section class="bg-white/60">
+    <div class="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-8">
+      {ozellikler.map((o) => (
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <div class="text-4xl mb-3">{o.ikon}</div>
+          <h2 class="font-serif text-xl mb-2">{o.baslik}</h2>
+          <p>{o.metin}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

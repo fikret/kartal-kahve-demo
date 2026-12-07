@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+const menu = [
+  { kategori: 'Sıcak Kahveler', urunler: [['Türk Kahvesi', 70], ['Espresso', 65], ['Latte', 95], ['Filtre Kahve', 80]] },
+  { kategori: 'Soğuk İçecekler', urunler: [['Iced Latte', 105], ['Cold Brew', 110], ['Ev Yapımı Limonata', 85]] },
+  { kategori: 'Tatlılar', urunler: [['San Sebastian', 150], ['Havuçlu Kek', 110], ['Günün Kurabiyesi', 60]] },
+];
+---
+<Layout title="Menü" description="Kartal Kahve menüsü: sıcak kahveler, soğuk içecekler ve ev yapımı tatlılar.">
+  <section class="max-w-3xl mx-auto px-6 py-16">
+    <h1 class="font-serif text-4xl mb-10 text-center">Menü</h1>
+    {menu.map((m) => (
+      <div class="mb-10">
+        <h2 class="font-serif text-2xl text-tarcin mb-4">{m.kategori}</h2>
+        <ul class="divide-y divide-kahve/15 bg-white rounded-2xl px-6">
+          {m.urunler.map(([ad, fiyat]) => (
+            <li class="flex justify-between py-3"><span>{ad}</span><span class="font-semibold">{fiyat} ₺</span></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Layout>
