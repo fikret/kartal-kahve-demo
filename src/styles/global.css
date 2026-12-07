@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kahve: #4a2c1d;
+  --color-krema: #f6efe6;
+  --color-tarcin: #c46a2f;
+  --font-serif: "Georgia", "Times New Roman", serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-krema); color: var(--color-kahve); }
